@@ -59,8 +59,7 @@ config/deploy*
 # Ignore rspec results
 .rspec-failures
 
-public/sw.js
-public/sw.js.map
+public/sw.js*
 
 .idea/
 .tool-versions
