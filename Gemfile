@@ -2,7 +2,7 @@
 
 source "https://rubygems.org"
 
-DECIDIM_VERSION = "0.31.9"
+DECIDIM_VERSION = "0.32.3"
 
 ruby RUBY_VERSION
 
@@ -12,15 +12,16 @@ gem "decidim", DECIDIM_VERSION
 # gem "decidim-initiatives", DECIDIM_VERSION
 # gem "decidim-templates", DECIDIM_VERSION
 
-# Platoniq modules on their tested Decidim 0.31.9 branches (switch to
-# release/0.31-stable once those branches exist)
-gem "decidim-alternative_landing", git: "https://github.com/Platoniq/decidim-module-alternative_landing", branch: "deps/decidim-0.31"
-gem "decidim-decidim_awesome", git: "https://github.com/decidim-ice/decidim-module-decidim_awesome", branch: "release/0.31-stable"
-gem "decidim-goteo_oauth", git: "https://github.com/Platoniq/decidim-module-goteo_oauth", branch: "deps/decidim-0.31"
-gem "decidim-social_crowdfunding", git: "https://github.com/Platoniq/decidim-module-social_crowdfunding", branch: "deps/decidim-0.31"
-# Platoniq's fork of gencat/decidim-module-stratified_sortitions, Decidim 0.31.9 line
-gem "decidim-stratified_sortitions", git: "https://github.com/Platoniq/decidim-module-stratified_sortitions", branch: "deps/decidim-0.31.9"
-gem "decidim-term_customizer", github: "openpoke/decidim-module-term_customizer", branch: "release/0.31-stable"
+# Platoniq modules on their tested Decidim 0.32.3 branches (switch to
+# main / release/0.32-stable once merged)
+gem "decidim-alternative_landing", git: "https://github.com/Platoniq/decidim-module-alternative_landing", branch: "deps/decidim-0.32.3"
+# 0.15.x (Decidim 0.32) is not on RubyGems yet; main includes decidim-ice/decidim-module-decidim_awesome#685
+gem "decidim-decidim_awesome", git: "https://github.com/decidim-ice/decidim-module-decidim_awesome", ref: "84a4f38"
+gem "decidim-goteo_oauth", git: "https://github.com/Platoniq/decidim-module-goteo_oauth", branch: "deps/decidim-0.32.3"
+gem "decidim-social_crowdfunding", git: "https://github.com/Platoniq/decidim-module-social_crowdfunding", branch: "deps/decidim-0.32.3"
+# Platoniq's fork of gencat/decidim-module-stratified_sortitions, Decidim 0.32.3 line
+gem "decidim-stratified_sortitions", git: "https://github.com/Platoniq/decidim-module-stratified_sortitions", branch: "deps/decidim-0.32.3"
+gem "decidim-term_customizer", github: "openpoke/decidim-module-term_customizer", branch: "main"
 
 # ⚠️ MODULES UNDER DEVELOPMENT
 # gem "decidim-peertube", git: "https://github.com/Platoniq/decidim-module-peertube", branch: "main"
@@ -36,7 +37,7 @@ gem "faker"
 
 gem "wicked_pdf", "~> 2.1"
 
-gem "sidekiq"
+gem "sidekiq", "~> 7.3"
 
 group :development, :test do
   gem "byebug", "~> 11.0", platform: :mri
