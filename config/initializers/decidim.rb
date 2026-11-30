@@ -370,7 +370,7 @@ Decidim.configure do |config|
   # Admin admin password configurations
   Rails.application.secrets.dig(:decidim, :admin_password, :strong).tap do |strong_pw|
     # When the strong password is not configured, default to true
-    config.admin_password_strong = strong_pw.nil? ? true : strong_pw.present?
+    config.admin_password_strong = strong_pw.nil? || strong_pw.present?
   end
   config.admin_password_expiration_days = Rails.application.secrets.dig(:decidim, :admin_password, :expiration_days).presence || 90
   config.admin_password_min_length = Rails.application.secrets.dig(:decidim, :admin_password, :min_length).presence || 15
@@ -411,25 +411,6 @@ if Decidim.module_installed? :meetings
     config.upcoming_meeting_notification = Rails.application.secrets.dig(:decidim, :meetings, :upcoming_meeting_notification).to_i.days
     if Rails.application.secrets.dig(:decidim, :meetings, :embeddable_services).present?
       config.embeddable_services = Rails.application.secrets.dig(:decidim, :meetings, :embeddable_services)
-    end
-    unless Rails.application.secrets.dig(:decidim, :meetings, :enable_proposal_linking) == "auto"
-      config.enable_proposal_linking = Rails.application.secrets.dig(:decidim, :meetings, :enable_proposal_linking).present?
-    end
-  end
-end
-
-if Decidim.module_installed? :budgets
-  Decidim::Budgets.configure do |config|
-    unless Rails.application.secrets.dig(:decidim, :budgets, :enable_proposal_linking) == "auto"
-      config.enable_proposal_linking = Rails.application.secrets.dig(:decidim, :budgets, :enable_proposal_linking).present?
-    end
-  end
-end
-
-if Decidim.module_installed? :accountability
-  Decidim::Accountability.configure do |config|
-    unless Rails.application.secrets.dig(:decidim, :accountability, :enable_proposal_linking) == "auto"
-      config.enable_proposal_linking = Rails.application.secrets.dig(:decidim, :accountability, :enable_proposal_linking).present?
     end
   end
 end
