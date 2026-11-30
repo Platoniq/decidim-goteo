@@ -2,26 +2,25 @@
 
 source "https://rubygems.org"
 
-ruby "3.2.2"
+DECIDIM_VERSION = "0.31.9"
 
-gem "decidim", "0.29.4" # Usar la última versión estable
-# gem "decidim-conferences", "0.29.4"
-# gem "decidim-consultations", "0.29.4"
-# gem "decidim-initiatives", "0.29.4"
-# gem "decidim-templates", "0.29.4"
+ruby RUBY_VERSION
 
-gem "decidim-alternative_landing", git: "https://github.com/Platoniq/decidim-module-alternative_landing", branch: "main"
-gem "decidim-decidim_awesome", git: "https://github.com/decidim-ice/decidim-module-decidim_awesome", branch: "main"
-gem "decidim-goteo_oauth", git: "https://github.com/Platoniq/decidim-module-goteo_oauth", branch: "main"
-gem "decidim-social_crowdfunding", git: "https://github.com/Platoniq/decidim-module-social_crowdfunding", branch: "main"
-# Platoniq's fork of gencat/decidim-module-stratified_sortitions, pinned to the
-# last commit on the Decidim 0.29 line. Upstream main has moved to ~> 0.30, which
-# will not resolve against the 0.29.4 above, and gencat's only 0.29 tag (v0.0.1)
-# ships a migration whose class name does not match its file name, so `db:migrate`
-# raises NameError. This commit predates that rename. Pinned rather than tracking
-# a branch so a later fork sync cannot move us onto the 0.30 line.
-gem "decidim-stratified_sortitions", git: "https://github.com/Platoniq/decidim-module-stratified_sortitions", ref: "9c448c1dc1bd829b13aadcc824469581eb8051af"
-gem "decidim-term_customizer", github: "openpoke/decidim-module-term_customizer", branch: "release/0.29-stable"
+gem "decidim", DECIDIM_VERSION
+# gem "decidim-conferences", DECIDIM_VERSION
+# gem "decidim-consultations", DECIDIM_VERSION
+# gem "decidim-initiatives", DECIDIM_VERSION
+# gem "decidim-templates", DECIDIM_VERSION
+
+# Platoniq modules on their tested Decidim 0.31.9 branches (switch to
+# release/0.31-stable once those branches exist)
+gem "decidim-alternative_landing", git: "https://github.com/Platoniq/decidim-module-alternative_landing", branch: "deps/decidim-0.31"
+gem "decidim-decidim_awesome", git: "https://github.com/decidim-ice/decidim-module-decidim_awesome", branch: "release/0.31-stable"
+gem "decidim-goteo_oauth", git: "https://github.com/Platoniq/decidim-module-goteo_oauth", branch: "deps/decidim-0.31"
+gem "decidim-social_crowdfunding", git: "https://github.com/Platoniq/decidim-module-social_crowdfunding", branch: "deps/decidim-0.31"
+# Platoniq's fork of gencat/decidim-module-stratified_sortitions, Decidim 0.31.9 line
+gem "decidim-stratified_sortitions", git: "https://github.com/Platoniq/decidim-module-stratified_sortitions", branch: "deps/decidim-0.31.9"
+gem "decidim-term_customizer", github: "openpoke/decidim-module-term_customizer", branch: "release/0.31-stable"
 
 # ⚠️ MODULES UNDER DEVELOPMENT
 # gem "decidim-peertube", git: "https://github.com/Platoniq/decidim-module-peertube", branch: "main"
@@ -44,7 +43,7 @@ group :development, :test do
   gem "rubocop-faker"
 
   gem "brakeman"
-  gem "decidim-dev", "0.29.4"
+  gem "decidim-dev", DECIDIM_VERSION
 end
 
 group :development do
